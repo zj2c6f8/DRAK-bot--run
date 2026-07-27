@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐃𝐑𝐀𝐊 𝐓𝐄𝐂𝐇 𝐙𝐎𝐍𝐄 𝐁𝐎𝐓 𝐑𝐔𝐍 𝐖𝐄𝐁 𝐀𝐏𝐏 💫</title>
+
+    <style>
+        :root {
+            --bg-color: #090c10;
+            --card-bg: rgba(18, 24, 38, 0.75);
+            --border-color: rgba(0, 240, 255, 0.2);
+            --accent-cyan: #00f0ff;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --accent-purple: #9d4edd;
+            --text-main: #f0f6fc;
+            --text-sub: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.08) 0%, transparent 40%);
+            color: var(--text-main);
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(10, 15, 25, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-stop {
+            background: linear-gradient(135deg, #ff3366 0%, #990033 100%);
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #00ff88 0%, #008844 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .app-item {
+            background: rgba(10, 15, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .app-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-RUNNING { background: rgba(0, 255, 136, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .status-DEPLOYING { background: rgba(0, 240, 255, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+        .status-STOPPED { background: rgba(255, 51, 102, 0.2); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+        .app-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .app-actions button {
+            padding: 8px;
+            font-size: 0.8rem;
+        }
+
+        .terminal {
+            background: #05080c;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            color: #00ff88;
+            height: 250px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (min-width: 600px) {
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>𝐃𝐑𝐀𝐊 𝐓𝐄𝐂𝐇 𝐙𝐎𝐍𝐄 𝐁𝐎𝐓 𝐑𝐔𝐍 𝐖𝐄𝐁 𝐀𝐏𝐏 💫</h1>
+        <p class="subtitle">Heroku-Style 24/7 Bot Deployment Platform for Mobile & Cloud</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Deploy New Bot Form -->
+        <div class="card">
+            <div class="card-title">🚀 Deploy New WhatsApp / Telegram Bot</div>
+            <div class="form-group">
+                <label>Bot / App Name</label>
+                <input type="text" id="appName" placeholder="e.g. KING BEE BOT">
+            </div>
+            <div class="form-group">
+                <label>GitHub Repository URL</label>
+                <input type="text" id="repoUrl" placeholder="https://github.com/username/bot-repo">
+            </div>
+            <div class="form-group">
+                <label>Environment Variables (.env Key=Value format)</label>
+                <textarea id="envVars" rows="4" placeholder="SESSION_ID=your_session_here&#10;PREFIX=.&#10;MODE=public"></textarea>
+            </div>
+            <button class="btn" onclick="deployBot()">⚡ Deploy App Now</button>
+        </div>
+
+        <!-- Apps List -->
+        <div class="card">
+            <div class="card-title">📱 Managed Applications</div>
+            <div id="appList">
+                <p style="color: var(--text-sub); text-align: center; padding: 10px;">No active apps hosted yet.</p>
+            </div>
+        </div>
+
+        <!-- Real-time Terminal Logs -->
+        <div class="card">
+            <div class="card-title">📟 Live Terminal Console Output</div>
+            <div class="terminal" id="terminal">Select an app to view real-time logs...</div>
+        </div>
+
+    </div>
+
+    <script>
+        let selectedAppId = null;
+
+        async function fetchApps() {
+            try {
+                const res = await fetch('/api/apps');
+                const data = await res.json();
+                if (data.success) {
+                    renderApps(data.apps);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function renderApps(apps) {
+            const container = document.getElementById('appList');
+            if (apps.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-sub); text-align: center; padding: 10px;">No active apps hosted yet.</p>';
+                return;
+            }
+
+            container.innerHTML = apps.map(app => `
+                <div class="app-item">
+                    <div class="app-header">
+                        <span class="app-name">🐝 ${app.name}</span>
+                        <span class="status-badge status-${app.status}">${app.status}</span>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 8px; word-break: break-all;">
+                        ${app.repoUrl}
+                    </div>
+                    <div class="app-actions">
+                        <button class="btn" style="padding:6px;" onclick="viewLogs('${app.id}')">📟 View Logs</button>
+                        <button class="btn btn-restart" onclick="restartApp('${app.id}')">🔄 Restart</button>
+                        <button class="btn btn-stop" onclick="stopApp('${app.id}')">⏹️ Stop</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deployBot() {
+            const appName = document.getElementById('appName').value.trim();
+            const repoUrl = document.getElementById('repoUrl').value.trim();
+            const envText = document.getElementById('envVars').value.trim();
+
+            if (!appName || !repoUrl) {
+                alert('Please enter both App Name and GitHub Repository URL!');
+                return;
+            }
+
+            const envVars = {};
+            if (envText) {
+                envText.split('\n').forEach(line => {
+                    const parts = line.split('=');
+                    if (parts.length >= 2) {
+                        const key = parts[0].trim();
+                        const val = parts.slice(1).join('=').trim();
+                        if (key) envVars[key] = val;
+                    }
+                });
+            }
+
+            const res = await fetch('/api/deploy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ appName, repoUrl, envVars })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('Deployment started successfully!');
+                selectedAppId = data.appId;
+                fetchApps();
+            } else {
+                alert(data.message);
+            }
+        }
+
+        async function viewLogs(appId) {
+            selectedAppId = appId;
+            fetchLogs();
+        }
+
+        async function fetchLogs() {
+            if (!selectedAppId) return;
+            try {
+                const res = await fetch('/api/logs/' + selectedAppId);
+                const data = await res.json();
+                if (data.success) {
+                    const terminal = document.getElementById('terminal');
+                    terminal.innerText = data.logs.join('');
+                    terminal.scrollTop = terminal.scrollHeight;
+                }
+            } catch (e) {}
+        }
+
+        async function stopApp(appId) {
+            await fetch('/api/stop/' + appId, { method: 'POST' });
+            fetchApps();
+        }
+
+        async function restartApp(appId) {
+            await fetch('/api/restart/' + appId, { method: 'POST' });
+            fetchApps();
+        }
+
+        setInterval(fetchApps, 3000);
+        setInterval(fetchLogs, 2000);
+        fetchApps();
+    </script>
+</body>
+</html>
