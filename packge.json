@@ -1,0 +1,13 @@
+{
+  "name": "drak-tech-zone-bot-hoster",
+  "version": "1.0.0",
+  "description": "DRAK TECH ZONE BOT RUN WEB APP - Heroku Alternative for Bot Hosting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
